@@ -10,10 +10,12 @@
     "@acme/validators": "workspace:*",
     "@trpc/server": "^10.37.1",
     "superjson": "^1.13.1",
-    "zod": "^3.21.4"
+    "zod": "^3.21.4",
+    "@clerk/nextjs": "^4.29.1"
   },
   "devDependencies": {
     "typescript": "^5.1.6",
-    "@clerk/nextjs": "^4.29.1"
+    "@prisma/client": "^5.1.1",
+    "@types/clerk__nextjs": "^4.29.0"
   }
 }

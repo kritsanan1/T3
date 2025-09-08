@@ -2,6 +2,7 @@ import { appRouter, type AppRouter } from '../root';
 import { createTRPCContext } from '../context';
 import { inferProcedureInput } from '@trpc/server';
 import { db } from '@acme/db';
+import { PrismaClient } from '@prisma/client'; // Import PrismaClient for better typing
 
 // Mock the database client
 jest.mock('@acme/db', () => ({
@@ -19,7 +20,21 @@ jest.mock('@acme/db', () => ({
   },
 }));
 
-const mockDb = db as jest.Mocked<typeof db>;
+// Explicitly type the mocked db object to include Jest's mock functions
+type MockedPrismaClient = {
+  post: {
+    findMany: jest.MockedFunction<PrismaClient['post']['findMany']>;
+    findUnique: jest.MockedFunction<PrismaClient['post']['findUnique']>;
+    create: jest.MockedFunction<PrismaClient['post']['create']>;
+    delete: jest.MockedFunction<PrismaClient['post']['delete']>;
+  };
+  user: {
+    findUnique: jest.MockedFunction<PrismaClient['user']['findUnique']>;
+    upsert: jest.MockedFunction<PrismaClient['user']['upsert']>;
+  };
+};
+
+const mockDb = db as unknown as MockedPrismaClient;
 
 describe('postRouter', () => {
   let caller: ReturnType<typeof appRouter.createCaller>;
