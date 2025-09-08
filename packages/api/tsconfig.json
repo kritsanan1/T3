@@ -5,9 +5,11 @@
     "rootDir": "src",
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.json.tsbuildinfo",
     "lib": ["es2022"],
-    "composite": true,
+    "composite": true
     // moduleResolution: "Bundler" is inherited from root, no need to repeat
-    "types": ["jest", "@testing-library/jest-dom", "@clerk/nextjs", "@prisma/client"] // Explicitly add types for Clerk, Prisma, Jest, and Testing Library
+    // types: ["jest", "@testing-library/jest-dom"] are inherited from root, no need to repeat
+    // Explicitly adding @clerk/nextjs and @prisma/client to 'types' is not the correct fix for TS2307.
+    // Relying on moduleResolution: "Bundler" and correct package installation.
   },
   "include": ["src"],
   "exclude": ["node_modules"]
