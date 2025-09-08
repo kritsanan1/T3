@@ -1,12 +1,9 @@
-import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { httpBatchLink } from '@trpc/client';
 import { createTRPCReact } from '@trpc/react-query';
 import superjson from 'superjson';
 import { Rocket, Database, Smartphone, Globe, Code, Zap } from 'lucide-react';
-
-// Mock AppRouter type for demo
-type AppRouter = any;
+import { type AppRouter } from '@acme/api'; // Correctly import AppRouter
 
 const api = createTRPCReact<AppRouter>();
 
