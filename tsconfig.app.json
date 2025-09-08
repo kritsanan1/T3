@@ -16,6 +16,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Type Roots for better resolution in monorepo */
+    "typeRoots": ["./node_modules/@types"],
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
