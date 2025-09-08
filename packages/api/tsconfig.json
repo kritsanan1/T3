@@ -7,11 +7,7 @@
     "lib": ["es2022"],
     "composite": true,
     // moduleResolution: "Bundler" is inherited from root, no need to repeat
-    // Removed 'types' array to avoid overriding global types and potential conflicts
-    "paths": { // Add explicit paths for problematic modules
-      "@clerk/nextjs/server": ["../../node_modules/@clerk/nextjs/server/index.d.ts"],
-      "@prisma/client": ["../../node_modules/@prisma/client/index.d.ts"]
-    }
+    "types": ["jest", "@testing-library/jest-dom", "@clerk/nextjs", "@prisma/client"] // Explicitly add types for Clerk, Prisma, Jest, and Testing Library
   },
   "include": ["src"],
   "exclude": ["node_modules"]
