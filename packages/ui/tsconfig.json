@@ -6,7 +6,8 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.json.tsbuildinfo",
     "lib": ["es2022", "dom", "dom.iterable"],
     "composite": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": ["jest", "@testing-library/jest-dom"] // Explicitly add types for UI package tests
   },
   "include": ["src"],
   "exclude": ["node_modules"]
